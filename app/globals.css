@@ -1214,3 +1214,11 @@ to{opacity:1;transform:translateY(0)}
   .hero .text-link,.product-cards .industry-grid--light .industry-image{transition:none}
 }
 
+.pos-point-mark,.pos-slide--map .pos-point-mark{background:#3279bd}
+.pos-progress button{position:relative;overflow:hidden;background:#d5dfeb}
+.pos-progress button.is-active{background:#d5dfeb}
+.pos-progress button::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#2d75b8;transform:scaleX(0);transform-origin:left center}
+.pos-progress button.is-active::after{animation:pos-progress-fill 5s linear forwards}
+@keyframes pos-progress-fill{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.pos-progress button.is-active::after{animation:none;transform:scaleX(1)}}
+

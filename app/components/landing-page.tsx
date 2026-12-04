@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Barbell, Briefcase, Check, CookingPot, FlowArrow, List, Storefront, Truck, X, CaretDown, CaretLeft, CaretRight, Buildings, ChartLineUp, ClipboardText, UsersThree, ChatCircleDots, PaperPlaneTilt, InstagramLogo, FacebookLogo, YoutubeLogo, WhatsappLogo, LockKey } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Barbell, Briefcase, Check, CookingPot, FlowArrow, List, Storefront, Truck, X, CaretDown, Buildings, ChartLineUp, ClipboardText, UsersThree, ChatCircleDots, PaperPlaneTilt, InstagramLogo, FacebookLogo, YoutubeLogo, WhatsappLogo, LockKey } from "@phosphor-icons/react/dist/ssr";
 import type { ViewKey } from "./product-preview";
 
 const industries = [[Storefront, "Retail & toko", "Catat penjualan dan pantau stok toko.", "/industri/retail.jpg", "retail-fnb"], [CookingPot, "Restoran & kafe", "Hubungkan pesanan, kasir, dan dapur.", "/industri/restoran.jpg", "retail-fnb"], [Truck, "Distributor", "Pantau persediaan dan pergerakan barang.", "/industri/distributor.jpg", "logistik"], [Briefcase, "Bisnis jasa", "Simpan catatan dan ringkasan keuangan.", "/industri/jasa.jpg", "akuntansi"], [Barbell, "Gym & fitness", "Kelola kehadiran tim dan aktivitas harian.", "/industri/gym.jpg", "absensi"], [FlowArrow, "Bisnis proyek", "Pantau kehadiran tim dan pekerjaan.", "/industri/proyek.jpg", "absensi"]] as const;
@@ -121,8 +121,6 @@ export function LandingPage({ year }: { year: number }) {
   const [closingUnlocked, setClosingUnlocked] = useState(false);
   const [activeFeature, setActiveFeature] = useState(0);
   const [activePos, setActivePos] = useState(0);
-  const [posAuto, setPosAuto] = useState(true);
-  const [posHover, setPosHover] = useState(false);
   const [heroDevice, setHeroDevice] = useState(0);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatClosing, setChatClosing] = useState(false);
@@ -158,11 +156,10 @@ export function LandingPage({ year }: { year: number }) {
   }, [heroDevices.length]);
 
   useEffect(() => {
-    if (!posAuto || posHover) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setActivePos((s) => (s + 1) % posFeatures.length), 6500);
-    return () => clearInterval(t);
-  }, [posAuto, posHover]);
+    const timer = window.setTimeout(() => setActivePos((s) => (s + 1) % posFeatures.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [activePos]);
 
   useEffect(() => {
     const section = closingRef.current;
@@ -361,12 +358,11 @@ export function LandingPage({ year }: { year: number }) {
           <div className="section-topline">
             <div>
               <div className="section-index">03 / POS RESTORAN</div>
-              <p className="pos-eyebrow">Fitur utama</p>
               <h2>Kasir restoran<br /><span>siap saat jam sibuk.</span></h2>
             </div>
             <p>Dari buka meja, kirim order ke dapur, sampai bayar dan cetak struk — alur kasir Buka Nota mengikuti cara kerja restoran yang sebenarnya.</p>
           </div>
-          <div className="pos-carousel" onMouseEnter={() => setPosHover(true)} onMouseLeave={() => setPosHover(false)} onFocusCapture={() => setPosAuto(false)}>
+          <div className="pos-carousel">
             <div className="pos-viewport">
               <div className="pos-track" style={{ transform: `translateX(-${activePos * 100}%)` }}>
                 {posFeatures.map((feature, i) => (
@@ -397,13 +393,11 @@ export function LandingPage({ year }: { year: number }) {
             <div className="pos-controls">
               <div className="pos-progress" aria-label="Slide fitur POS">
                 {posFeatures.map((feature, i) => (
-                  <button type="button" key={feature.name} className={i === activePos ? "is-active" : ""} aria-label={`Slide ${i + 1}: ${feature.name}`} title={feature.name} onClick={() => { setActivePos(i); setPosAuto(false); }} />
+                  <button type="button" key={feature.name} className={i === activePos ? "is-active" : ""} aria-label={`Slide ${i + 1}: ${feature.name}`} aria-current={i === activePos ? "step" : undefined} title={feature.name} onClick={() => setActivePos(i)} />
                 ))}
               </div>
               <div className="pos-controls-right">
                 <span className="pos-count" aria-hidden="true">{String(activePos + 1).padStart(2, "0")} / {String(posFeatures.length).padStart(2, "0")}</span>
-                <button type="button" className="pos-arrow" aria-label="Fitur sebelumnya" onClick={() => { setActivePos((s) => (s - 1 + posFeatures.length) % posFeatures.length); setPosAuto(false); }}><CaretLeft size={16} weight="bold" /></button>
-                <button type="button" className="pos-arrow" aria-label="Fitur berikutnya" onClick={() => { setActivePos((s) => (s + 1) % posFeatures.length); setPosAuto(false); }}><CaretRight size={16} weight="bold" /></button>
               </div>
             </div>
           </div>
