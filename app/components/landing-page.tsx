@@ -44,7 +44,17 @@ const products = [
   { icon: ChartLineUp, image: "/industri/jasa.jpg", name: "Akuntansi", slug: "akuntansi", desc: "Lihat catatan dan ringkasan keuangan." },
   { icon: UsersThree, image: "/industri/gym.jpg", name: "Absensi", slug: "absensi", desc: "Kelola kehadiran tim kerja." },
 ];
-const clientLogos = [{ name: "Kopi Sudut", icon: CookingPot }, { name: "Ruang Rasa", icon: Storefront }, { name: "Saji Nusantara", icon: ClipboardText }, { name: "Mitra Distribusi", icon: Truck }, { name: "Studio Harian", icon: Briefcase }, { name: "Toko Kita", icon: Buildings }];
+const marqueeLogos: { name: string; image: string; width: number; height: number; dark?: boolean }[] = [
+  { name: "Smart Mom", image: "/logo/clients/smart-mom.png", width: 322, height: 215 },
+  { name: "Diora", image: "/logo/clients/diora.png", width: 225, height: 217 },
+  { name: "Rindu Sendja", image: "/logo/clients/rindu-sendja.png", width: 730, height: 455 },
+  { name: "MC168 Foodcourt", image: "/logo/clients/mc168-foodcourt.png", width: 765, height: 618 },
+  { name: "Noods Lab", image: "/logo/clients/noods-lab.png", width: 472, height: 472 },
+  { name: "Muscle Lab Gym", image: "/logo/clients/muscle-lab-gym.png", width: 670, height: 310, dark: true },
+  { name: "Grind Now", image: "/logo/clients/grind-now.png", width: 442, height: 442 },
+  { name: "Kopak Jaya Seafood", image: "/logo/clients/kopak-jaya-seafood.png", width: 824, height: 830 },
+  { name: "First Club", image: "/logo/clients/first-club-full.png", width: 680, height: 635, dark: true },
+];
 const stats = [
   { value: 1200, suffix: "+", label: "outlet aktif", detail: "Jangkauan usaha" },
   { value: 42, suffix: "", label: "kota", detail: "Cakupan nasional" },
@@ -97,6 +107,8 @@ function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
 }
 
 export function LandingPage({ year }: { year: number }) {
+  const heroHeadline = "Bisnis rapi,\nusaha maju.";
+  const [typedHeadline, setTypedHeadline] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
   const [faq, setFaq] = useState(0);
@@ -125,6 +137,20 @@ export function LandingPage({ year }: { year: number }) {
   ] as const;
   const closeChat = () => { setChatClosing(true); setTimeout(() => { setChatOpen(false); setChatClosing(false); }, 220); };
   const toggleChat = () => (chatOpen && !chatClosing ? closeChat() : (setChatOpen(true), setChatClosing(false)));
+
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setTypedHeadline(heroHeadline);
+      return;
+    }
+    let character = 0;
+    const timer = window.setInterval(() => {
+      character += 1;
+      setTypedHeadline(heroHeadline.slice(0, character));
+      if (character >= heroHeadline.length) window.clearInterval(timer);
+    }, 65);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const t = setInterval(() => setHeroDevice((s) => (s + 1) % heroDevices.length), 3200);
@@ -237,10 +263,9 @@ export function LandingPage({ year }: { year: number }) {
             <a href="#footer" className={activeSection === "footer" ? "is-active" : ""}>Hubungi Kami</a>
           </nav>
           <div className="nav-actions"><a className="btn btn--primary" href="https://bukanota.com/harga">Coba Sekarang</a></div>
-          <button className="menu-btn" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Tutup menu" : "Buka menu"} aria-expanded={mobileOpen}>{mobileOpen ? <X size={22} /> : <List size={22} />}</button>
+          <button className="menu-btn" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Tutup menu" : "Buka menu"} aria-expanded={mobileOpen} aria-controls="mobile-site-menu">{mobileOpen ? <X size={22} /> : <List size={22} />}</button>
         </div>
-        {mobileOpen && (
-          <nav className="mobile-menu">
+        <nav id="mobile-site-menu" className={`mobile-menu${mobileOpen ? " is-open" : ""}`} aria-label="Navigasi seluler" aria-hidden={!mobileOpen} inert={!mobileOpen}>
             <a href="#produk" className={activeSection === "produk" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>Produk</a>
             <a href="#industri" className={activeSection === "industri" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>Solusi</a>
             <a href="#pos" className={activeSection === "pos" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>POS</a>
@@ -248,15 +273,16 @@ export function LandingPage({ year }: { year: number }) {
             <a href="#tentang" className={activeSection === "tentang" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>Tentang</a>
             <a href="#footer" className={activeSection === "footer" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>Hubungi Kami</a>
             <a className="btn btn--primary" href="https://bukanota.com/harga" onClick={() => setMobileOpen(false)}>Coba Sekarang</a>
-          </nav>
-        )}
+        </nav>
       </header>
 
       <section className="hero">
         <div className="container hero-layout">
           <div className="hero-copy">
             <p className="eyebrow">Sistem pencatatan nota usaha</p>
-            <h1>Catat bisnis,<br /><em>lebih rapi.</em></h1>
+            <h1 className="hero-typed-title" aria-label={heroHeadline.replace("\n", " ")}>
+              <span aria-hidden="true">{typedHeadline}<span className={`typing-cursor${typedHeadline.length === heroHeadline.length ? " is-done" : ""}`} /></span>
+            </h1>
             <p className="hero-lede">Mulai kelola operasional dengan lebih terstruktur.</p>
             <div className="hero-actions">
               <a className="text-link" href="#produk">Kenali Produk <ArrowRight size={16} /></a>
@@ -294,8 +320,8 @@ export function LandingPage({ year }: { year: number }) {
         <div className="container">
           <div className="logo-marquee">
             <div className="logo-marquee-track">
-              {[...clientLogos, ...clientLogos].map((_, index) => (
-                <span key={index}><Image className="marquee-logo" src="/logo/logo_teks_terang.png" alt="Buka Nota" width={1748} height={192} /></span>
+              {[...marqueeLogos, ...marqueeLogos].map(({ name, image: logo, width, height, dark }, index) => (
+                <span key={`${name}-${index}`} aria-hidden={index >= marqueeLogos.length}><Image className={`marquee-logo${dark ? " marquee-logo--dark" : ""}`} src={logo} alt={name} width={width} height={height} /></span>
               ))}
             </div>
           </div>
@@ -320,10 +346,10 @@ export function LandingPage({ year }: { year: number }) {
             <p>Catat transaksi, simpan nota, pantau keuangan, dan kelola tim dalam satu alur yang praktis untuk berbagai jenis usaha.</p>
           </div>
           <div className="industry-grid industry-grid--light" id="industri">
-            {industries.map(([Icon, title, desc, img, productSlug]) => (
+            {industries.map(([, title, desc, img, productSlug]) => (
               <a className="industry-item" href={`/produk/${productSlug}`} key={title}>
                 <div className="industry-image"><Image src={img} alt={title} fill sizes="(max-width: 700px) 100vw, 33vw" /></div>
-                <div className="industry-caption"><Icon size={19} /><div><h3>{title}</h3><p>{desc}</p></div><ArrowRight size={18} /></div>
+                <div className="industry-caption"><div><h3>{title}</h3><p>{desc}</p></div></div>
               </a>
             ))}
           </div>
@@ -344,9 +370,15 @@ export function LandingPage({ year }: { year: number }) {
             <div className="pos-viewport">
               <div className="pos-track" style={{ transform: `translateX(-${activePos * 100}%)` }}>
                 {posFeatures.map((feature, i) => (
-                  <div className="pos-slide" key={feature.name} aria-hidden={i !== activePos}>
-                    <div className="pos-shot">
-                      <Image src={feature.image} alt={`Fitur ${feature.name} Buka Nota`} fill sizes="(max-width: 900px) 100vw, 55vw" />
+                  <div className={`pos-slide${feature.name === "Peta meja" ? " pos-slide--map" : ""}`} key={feature.name} aria-hidden={i !== activePos}>
+                    <div className="pos-terminal" aria-label={`Tampilan ${feature.name} pada terminal POS`}>
+                      <div className="pos-terminal-screen">
+                        <div className="pos-shot">
+                          <Image src={feature.image} alt={`Fitur ${feature.name} Buka Nota`} fill sizes="(max-width: 900px) 100vw, 55vw" />
+                        </div>
+                      </div>
+                      <span className="pos-terminal-neck" aria-hidden="true" />
+                      <span className="pos-terminal-base" aria-hidden="true" />
                     </div>
                     <div className="pos-copy">
                       <span className="pos-slide-label" title={feature.hint}>{feature.name}</span>
