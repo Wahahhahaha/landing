@@ -56,9 +56,9 @@ const marqueeLogos: { name: string; image: string; width: number; height: number
   { name: "First Club", image: "/logo/clients/first-club-full.png", width: 680, height: 635, dark: true },
 ];
 const stats = [
-  { value: 1200, suffix: "+", label: "outlet aktif", detail: "Jangkauan usaha" },
-  { value: 42, suffix: "", label: "kota", detail: "Cakupan nasional" },
-  { value: 18500, suffix: "+", label: "transaksi diproses", detail: "Aktivitas harian" },
+  { value: 1200, suffix: "+", label: "outlet aktif", detail: "Jangkauan usaha", useGrouping: true },
+  { value: 42, suffix: "", label: "kota", detail: "Cakupan nasional", useGrouping: true },
+  { value: 18500, suffix: "+", label: "transaksi diproses", detail: "Aktivitas harian", useGrouping: true },
   { value: 2010, suffix: "", label: "tahun berdiri", detail: "Pengalaman industri", useGrouping: false },
 ] as const;
 
@@ -285,17 +285,11 @@ export function LandingPage({ year }: { year: number }) {
             <div className="hero-device-carousel" aria-label="Buka Nota di berbagai perangkat">
               {heroDevices.map((device, i) => (
                 <div className={`hero-device-slide${i === heroDevice ? " is-active" : ""}`} key={device.key}>
-                  {device.key === "pos" ? (
-                    <div className="hero-device-raw hero-device-raw--pos">
-                      <Image src={device.image} alt={device.alt} fill sizes="(max-width: 900px) 90vw, 50vw" />
+                  <div className={`hero-device hero-device--${device.key}`}>
+                    <div className="hero-device-screen">
+                      <Image src={device.image} alt={device.alt} fill priority={device.key === "tv" || device.key === "desktop"} sizes="(max-width: 900px) 90vw, 50vw" />
                     </div>
-                  ) : (
-                    <div className={`hero-device hero-device--${device.key}`}>
-                      <div className="hero-device-screen">
-                        <Image src={device.image} alt={device.alt} fill priority={device.key === "tv" || device.key === "desktop"} sizes="(max-width: 900px) 90vw, 50vw" />
-                      </div>
-                    </div>
-                  )}
+                  </div>
                 </div>
               ))}
               <div className="hero-device-dots">
