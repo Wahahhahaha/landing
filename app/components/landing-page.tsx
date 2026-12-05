@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Barbell, Briefcase, Check, CookingPot, FlowArrow, List, Storefront, Truck, X, CaretDown, Buildings, ChartLineUp, ClipboardText, UsersThree, ChatCircleDots, PaperPlaneTilt, InstagramLogo, FacebookLogo, YoutubeLogo, WhatsappLogo, LockKey } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Barbell, Briefcase, Check, CookingPot, FlowArrow, List, Storefront, Truck, X, CaretDown, Buildings, ChartLineUp, ClipboardText, UsersThree, UserCircle, ChatCircleDots, PaperPlaneTilt, InstagramLogo, FacebookLogo, YoutubeLogo, WhatsappLogo, LockKey } from "@phosphor-icons/react/dist/ssr";
 import type { ViewKey } from "./product-preview";
 
 const industries = [[Storefront, "Retail & toko", "Catat penjualan dan pantau stok toko.", "/industri/retail.jpg", "retail-fnb"], [CookingPot, "Restoran & kafe", "Hubungkan pesanan, kasir, dan dapur.", "/industri/restoran.jpg", "retail-fnb"], [Truck, "Distributor", "Pantau persediaan dan pergerakan barang.", "/industri/distributor.jpg", "logistik"], [Briefcase, "Bisnis jasa", "Simpan catatan dan ringkasan keuangan.", "/industri/jasa.jpg", "akuntansi"], [Barbell, "Gym & fitness", "Kelola kehadiran tim dan aktivitas harian.", "/industri/gym.jpg", "absensi"], [FlowArrow, "Bisnis proyek", "Pantau kehadiran tim dan pekerjaan.", "/industri/proyek.jpg", "absensi"]] as const;
@@ -59,7 +59,7 @@ const stats = [
   { value: 1200, suffix: "+", label: "outlet aktif", detail: "Jangkauan usaha" },
   { value: 42, suffix: "", label: "kota", detail: "Cakupan nasional" },
   { value: 18500, suffix: "+", label: "transaksi diproses", detail: "Aktivitas harian" },
-  { value: 2018, suffix: "", label: "tahun berdiri", detail: "Pengalaman industri" },
+  { value: 2010, suffix: "", label: "tahun berdiri", detail: "Pengalaman industri", useGrouping: false },
 ] as const;
 
 
@@ -71,7 +71,7 @@ function Logo({ footer = false, light = false }: { footer?: boolean; light?: boo
   );
 }
 
-function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
+function CountUp({ value, suffix = "", useGrouping = true }: { value: number; suffix?: string; useGrouping?: boolean }) {
   const [display, setDisplay] = useState(0);
   const elRef = useRef<HTMLSpanElement | null>(null);
   useEffect(() => {
@@ -103,7 +103,7 @@ function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
     observer.observe(el);
     return () => { observer.disconnect(); cancelAnimationFrame(raf); };
   }, [value]);
-  return <span ref={elRef}>{display.toLocaleString("id-ID")}{suffix}</span>;
+  return <span ref={elRef}>{useGrouping ? display.toLocaleString("id-ID") : display}{suffix}</span>;
 }
 
 export function LandingPage({ year }: { year: number }) {
@@ -129,7 +129,7 @@ export function LandingPage({ year }: { year: number }) {
   const active = features[activeFeature] ?? features[0];
   const heroDevices = [
     { key: "tv", label: "TV", image: "/buka-nota-dashboard-screenshot.png", alt: "Dashboard Buka Nota di layar TV" },
-    { key: "pos", label: "POS", image: "/devices/pos.png", alt: "Buka Nota di perangkat POS" },
+    { key: "desktop", label: "PC", image: "/buka-nota-dashboard-screenshot.png", alt: "Dashboard Buka Nota di layar komputer" },
     { key: "tablet", label: "Tablet", image: "/devices/tablet.png", alt: "Dashboard Buka Nota di tablet" },
     { key: "phone", label: "HP", image: "/devices/hp.png", alt: "Buka Nota di ponsel" },
   ] as const;
@@ -244,9 +244,8 @@ export function LandingPage({ year }: { year: number }) {
             <div className="nav-product">
               <button className={`nav-product-trigger ${productOpen ? "is-open" : ""} ${activeSection === "produk" ? "is-active" : ""}`} onClick={() => setProductOpen(!productOpen)} aria-expanded={productOpen}>Produk <CaretDown size={13} /></button>
               <div className={`mega-menu${productOpen ? " is-open" : ""}`}>
-                {products.map(({ icon: Icon, name, desc }) => (
+                {products.map(({ name, desc }) => (
                   <a href="#produk" key={name} onClick={() => setProductOpen(false)}>
-                    <span className="mega-icon"><Icon size={17} /></span>
                     <span><strong>{name}</strong><small>{desc}</small></span>
                   </a>
                 ))}
@@ -254,8 +253,7 @@ export function LandingPage({ year }: { year: number }) {
               </div>
             </div>
             <a href="#industri" className={activeSection === "industri" ? "is-active" : ""}>Solusi</a>
-            <a href="#pos" className={activeSection === "pos" ? "is-active" : ""}>POS</a>
-            <a href="#solusi" className={activeSection === "solusi" ? "is-active" : ""}>Fitur</a>
+            <a href="#pos" className={activeSection === "pos" || activeSection === "solusi" ? "is-active" : ""}>Fitur</a>
             <a href="#tentang" className={activeSection === "tentang" ? "is-active" : ""}>Tentang</a>
             <a href="#footer" className={activeSection === "footer" ? "is-active" : ""}>Hubungi Kami</a>
           </nav>
@@ -265,8 +263,7 @@ export function LandingPage({ year }: { year: number }) {
         <nav id="mobile-site-menu" className={`mobile-menu${mobileOpen ? " is-open" : ""}`} aria-label="Navigasi seluler" aria-hidden={!mobileOpen} inert={!mobileOpen}>
             <a href="#produk" className={activeSection === "produk" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>Produk</a>
             <a href="#industri" className={activeSection === "industri" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>Solusi</a>
-            <a href="#pos" className={activeSection === "pos" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>POS</a>
-            <a href="#solusi" className={activeSection === "solusi" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>Fitur</a>
+            <a href="#pos" className={activeSection === "pos" || activeSection === "solusi" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>Fitur</a>
             <a href="#tentang" className={activeSection === "tentang" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>Tentang</a>
             <a href="#footer" className={activeSection === "footer" ? "is-active" : ""} onClick={() => setMobileOpen(false)}>Hubungi Kami</a>
             <a className="btn btn--primary" href="https://bukanota.com/harga" onClick={() => setMobileOpen(false)}>Coba Sekarang</a>
@@ -276,7 +273,6 @@ export function LandingPage({ year }: { year: number }) {
       <section className="hero">
         <div className="container hero-layout">
           <div className="hero-copy">
-            <p className="eyebrow">Sistem pencatatan nota usaha</p>
             <h1 className="hero-typed-title" aria-label={heroHeadline.replace("\n", " ")}>
               <span aria-hidden="true">{typedHeadline}<span className={`typing-cursor${typedHeadline.length === heroHeadline.length ? " is-done" : ""}`} /></span>
             </h1>
@@ -284,7 +280,6 @@ export function LandingPage({ year }: { year: number }) {
             <div className="hero-actions">
               <a className="text-link" href="#produk">Kenali Produk <ArrowRight size={16} /></a>
             </div>
-            <div className="hero-note"><span className="status-dot" /> Dibuat untuk bisnis Indonesia</div>
           </div>
           <div className="hero-visual">
             <div className="hero-device-carousel" aria-label="Buka Nota di berbagai perangkat">
@@ -297,7 +292,7 @@ export function LandingPage({ year }: { year: number }) {
                   ) : (
                     <div className={`hero-device hero-device--${device.key}`}>
                       <div className="hero-device-screen">
-                        <Image src={device.image} alt={device.alt} fill priority={device.key === "tv"} sizes="(max-width: 900px) 90vw, 50vw" />
+                        <Image src={device.image} alt={device.alt} fill priority={device.key === "tv" || device.key === "desktop"} sizes="(max-width: 900px) 90vw, 50vw" />
                       </div>
                     </div>
                   )}
@@ -323,10 +318,10 @@ export function LandingPage({ year }: { year: number }) {
             </div>
           </div>
           <div className="credibility">
-            {stats.map(({ value, suffix, label, detail }) => (
+            {stats.map(({ value, suffix, label, detail, useGrouping }) => (
               <div className="stat-card" key={label}>
                 <span className="stat-detail">{detail}</span>
-                <strong><CountUp value={value} suffix={suffix} /></strong>
+                <strong><CountUp value={value} suffix={suffix} useGrouping={useGrouping} /></strong>
                 <span className="stat-label">{label}</span>
               </div>
             ))}
@@ -343,11 +338,11 @@ export function LandingPage({ year }: { year: number }) {
             <p>Catat transaksi, simpan nota, pantau keuangan, dan kelola tim dalam satu alur yang praktis untuk berbagai jenis usaha.</p>
           </div>
           <div className="industry-grid industry-grid--light" id="industri">
-            {industries.map(([, title, desc, img, productSlug]) => (
-              <a className="industry-item" href={`/produk/${productSlug}`} key={title}>
+            {industries.map(([, title, desc, img]) => (
+              <div className="industry-item" key={title}>
                 <div className="industry-image"><Image src={img} alt={title} fill sizes="(max-width: 700px) 100vw, 33vw" /></div>
                 <div className="industry-caption"><div><h3>{title}</h3><p>{desc}</p></div></div>
-              </a>
+              </div>
             ))}
           </div>
         </div>
@@ -441,7 +436,7 @@ export function LandingPage({ year }: { year: number }) {
         </div>
       </section>
 
-      <section className="section section--soft" id="tentang">
+      <section className="section section--soft about-section" id="tentang">
         <div className="container about-layout">
           <div>
             <div className="section-index">04 / MENGENAL BUKA NOTA</div>
@@ -484,17 +479,24 @@ export function LandingPage({ year }: { year: number }) {
           </div>
           <div className="testimonial-grid">
             {[
-              { quote: "Performa outlet lebih mudah dipantau tanpa menunggu rekap manual.", name: "XYZ", role: "Pemilik usaha · 27 outlet", metric: "+32%", detail: "transaksi 6 bulan", video: "/testimonial-vilo.mp4" },
-              { quote: "Tim kasir jadi lebih cepat karena alur transaksi lebih rapi.", name: "Rina", role: "Manajer operasional · F&B", metric: "2x", detail: "lebih cepat rekap", video: "/testimonial-vilo.mp4" },
-              { quote: "Laporan harian langsung siap, jadi keputusan bisa diambil lebih cepat.", name: "Budi", role: "Owner retail", metric: "Harian", detail: "laporan otomatis", video: "/testimonial-vilo.mp4" },
+              { quote: "Performa outlet lebih mudah dipantau tanpa menunggu rekap manual.", name: "XYZ", role: "Pemilik usaha · 27 outlet", metric: "+32%", detail: "transaksi 6 bulan", video: "/testimonial-buka-nota.mp4" },
+              { quote: "Tim kasir jadi lebih cepat karena alur transaksi lebih rapi.", name: "Rina", role: "Manajer operasional · F&B", metric: "2x", detail: "lebih cepat rekap", video: "/testimonial-buka-nota.mp4" },
+              { quote: "Laporan harian langsung siap, jadi keputusan bisa diambil lebih cepat.", name: "Budi", role: "Owner retail", metric: "Harian", detail: "laporan otomatis", video: "/testimonial-buka-nota.mp4" },
             ].map((item) => (
               <article className="testimonial-item" key={item.name}>
                 <div className="testimonial-item-video">
                   <video src={item.video} controls playsInline preload="metadata" />
                 </div>
-                <p className="testimonial-item-metric"><b>{item.metric}</b><span>{item.detail}</span></p>
+                {item.name === "Budi" || item.name === "Rina" || item.name === "XYZ" ? (
+                  <p className="testimonial-item-rating" aria-label="Rating 5 dari 5 bintang"><span aria-hidden="true">★★★★★</span></p>
+                ) : (
+                  <p className="testimonial-item-metric"><b>{item.metric}</b><span>{item.detail}</span></p>
+                )}
                 <blockquote>{item.quote}</blockquote>
-                <p className="testimonial-item-author"><strong>{item.name}</strong><span>{item.role}</span></p>
+                <p className="testimonial-item-author testimonial-item-author--icon">
+                  <UserCircle className="testimonial-author-icon" size={30} weight="duotone" aria-hidden="true" />
+                  <span className="testimonial-author-copy"><strong>{item.name}</strong><span>{item.role}</span></span>
+                </p>
               </article>
             ))}
           </div>

@@ -506,7 +506,9 @@ to{opacity:1;transform:translateY(0)}
 .mega-menu strong{font-size:13px;color:var(--ink)}
 .mega-menu small{font-size:11px;line-height:1.4;color:var(--muted);margin-top:3px}
 .mega-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(37,99,175,.16);border-radius:12px;color:var(--brand);background:var(--brand-soft);flex:none}
-.mega-all{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:4px;padding:14px 12px 6px!important;color:var(--brand-text);font-weight:700;font-size:12px}
+.mega-all{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:0;height:auto;border-top:1px solid var(--line);margin-top:0;padding:5px 12px 0!important;color:var(--brand-text);font-weight:700;font-size:12px;line-height:1.2}
+.mega-menu a.mega-all{position:relative;display:grid;place-items:center;min-height:0;height:40px;justify-content:center;padding:4px 12px!important;margin-top:8px;line-height:1;text-align:center}
+.mega-menu a.mega-all svg{position:absolute;right:12px}
 .trust{padding:44px 0 48px;background:var(--bg-raised);border-bottom:1px solid var(--line)}
 .trust-label{text-align:center;font:11px monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .logo-marquee{position:relative;overflow:hidden;margin:22px 0 42px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -1091,7 +1093,7 @@ to{opacity:1;transform:translateY(0)}
 .nav-links{gap:8px}
 .nav-links>a,.nav-product-trigger{border-radius:999px}
 .nav-actions .btn--primary{padding:12px 22px;background:#fff;color:#125da5;border-radius:999px;box-shadow:0 12px 28px rgba(4,16,29,.2)}
-.hero{min-height:calc(100svh - 32px);padding:120px 0 82px;background:linear-gradient(112deg,rgba(6,18,32,.94) 0%,rgba(9,29,49,.82) 46%,rgba(12,40,65,.3) 100%),url("/industri/restoran.jpg") center/cover no-repeat;border:0}
+.hero{min-height:100svh;padding:120px 0 82px;background:linear-gradient(112deg,rgba(6,18,32,.94) 0%,rgba(9,29,49,.82) 46%,rgba(12,40,65,.3) 100%),url("/industri/restoran.jpg") center/cover no-repeat;border:0}
 .hero-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(36px,6vw,90px)}
 .hero-copy{max-width:570px}
 .hero .eyebrow{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid rgba(196,220,247,.28);border-radius:999px;background:rgba(255,255,255,.07);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
@@ -1101,10 +1103,14 @@ to{opacity:1;transform:translateY(0)}
 .hero .text-link{min-height:48px;padding:0 19px;border:1px solid rgba(206,226,249,.4);border-radius:999px;background:rgba(255,255,255,.08);transition:background .25s ease,transform .25s ease,border-color .25s ease}
 .hero .text-link:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.16);color:#fff}
 .hero-note{display:inline-flex;margin-top:44px;padding:9px 13px;border:1px solid rgba(206,226,249,.14);border-radius:999px;background:rgba(8,24,40,.35);color:#d1deed}
-.hero-visual{padding:20px;border:1px solid rgba(212,231,253,.2);border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));box-shadow:0 30px 80px rgba(0,0,0,.24);backdrop-filter:blur(8px)}
+.hero-visual{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
 .hero-device-carousel{min-height:clamp(350px,38vw,510px)}
 .hero-device--tv{width:min(100%,760px);border-color:#10151b;box-shadow:0 30px 60px rgba(0,0,0,.38)}
 .hero-device--tv .hero-device-screen{inset:9px 9px 23px}
+.hero-device--desktop{width:min(100%,760px);aspect-ratio:16/10;border:10px solid #17212c;border-bottom-width:24px;border-radius:14px;background:#17212c;box-shadow:0 30px 60px rgba(0,0,0,.38)}
+.hero-device--desktop .hero-device-screen{inset:0;border-radius:3px;background:#fff}
+.hero-device--desktop::before{content:"";position:absolute;left:50%;bottom:-37px;width:8%;height:14px;transform:translateX(-50%);background:linear-gradient(90deg,#263442,#617182 48%,#263442);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.hero-device--desktop::after{content:"";position:absolute;left:50%;bottom:-42px;width:22%;height:5px;transform:translateX(-50%);border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#718092,#263442);box-shadow:0 3px 5px rgba(0,0,0,.22)}
 .hero-device-dots{bottom:8px;padding:8px 11px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(9,20,32,.65);backdrop-filter:blur(12px)}
 .trust{padding:34px 0 70px;border:0;background:linear-gradient(180deg,#f8fafd,#f0f5fb)}
 .trust .logo-marquee{margin:4px 0 38px}
@@ -1159,7 +1165,7 @@ to{opacity:1;transform:translateY(0)}
   .hero-layout{grid-template-columns:1fr;gap:32px}
   .hero-copy{max-width:700px}
   .hero h1{max-width:12ch;font-size:clamp(52px,9vw,72px)}
-  .hero-visual{padding:14px;border-radius:26px}
+  .hero-visual{padding:14px 0;border-radius:0}
   .hero-device-carousel{min-height:clamp(300px,58vw,440px)}
   .credibility{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .stat-card,.stat-card:first-child,.stat-card:nth-child(odd),.stat-card:nth-child(n+3){padding:18px;border:1px solid #e1e9f2;border-radius:16px}
@@ -1177,10 +1183,13 @@ to{opacity:1;transform:translateY(0)}
   .hero-lede{margin:0 auto;font-size:14px}
   .hero-actions{justify-content:center;margin-top:24px}
   .hero-note{margin-top:26px;font-size:10px}
-  .hero-visual{padding:10px;border-radius:20px}
+  .hero-visual{padding:10px 0;border-radius:0}
   .hero-device-carousel{min-height:280px}
   .hero-device--tv{width:100%}
   .hero-device--tv .hero-device-screen{inset:6px 6px 18px}
+  .hero-device--desktop{width:100%;border-width:6px;border-bottom-width:18px;border-radius:10px}
+  .hero-device--desktop::before{bottom:-29px;height:11px}
+  .hero-device--desktop::after{bottom:-34px;height:4px}
   .hero-device-dots{bottom:4px}
   .trust{padding:26px 0 46px}
   .trust .logo-marquee{margin-bottom:24px}
@@ -1209,6 +1218,25 @@ to{opacity:1;transform:translateY(0)}
   .pos-controls{gap:10px;padding:10px;border-radius:14px}
   .pos-count{min-width:42px;font-size:10px}
 }
+
+/* Testimonial video cards */
+.testimonial-item{gap:10px;padding:12px;border-color:#dfe8f2;border-radius:16px;background:linear-gradient(180deg,#fff 0%,#f8fbff 100%);box-shadow:0 10px 26px rgba(20,54,90,.07);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.testimonial-item:hover{transform:translateY(-4px);border-color:#b9d3ec;box-shadow:0 20px 40px rgba(20,54,90,.13)}
+.testimonial-item-video{aspect-ratio:16/9;border-radius:10px;background:#0b1724}
+.testimonial-item-video video{object-fit:cover}
+.testimonial-item-metric{align-items:center;gap:10px;margin-top:2px}
+.testimonial-item-metric b{color:#1768aa;font-size:24px;letter-spacing:-.045em}
+.testimonial-item-metric span{padding:5px 9px;border:1px solid #dceaf6;border-radius:999px;background:#eef6fd;color:#42617d;font-size:10px;font-weight:600;letter-spacing:.035em}
+.testimonial-item blockquote{color:#243b52;font-size:12px;line-height:1.6}
+.testimonial-item-author{margin-top:0;padding-top:9px;border-color:#e6edf4}
+.testimonial-item-author strong{font-size:14px}
+.testimonial-item-author span{font-size:11px}
+.testimonial-item-author--icon{flex-direction:row;align-items:center;gap:10px}
+.testimonial-author-icon{flex:none;color:#2477b9}
+.testimonial-author-copy{display:flex;flex-direction:column;gap:2px}
+.testimonial-item:nth-child(3){border-color:#c7dff4;background:linear-gradient(155deg,#f0f7ff 0%,#fff 62%)}
+.testimonial-item-rating{margin:2px 0 0;color:#f2a900;font-size:21px;line-height:1;letter-spacing:.14em}
+@media(max-width:600px){.testimonial-item{padding:12px;border-radius:16px}.testimonial-item-video{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){
   .hero-device-slide.is-active>.hero-device,.hero-device-slide.is-active>.hero-device-raw,.product-cards .industry-grid--light .industry-item{animation:none}
   .hero .text-link,.product-cards .industry-grid--light .industry-image{transition:none}
@@ -1221,4 +1249,21 @@ to{opacity:1;transform:translateY(0)}
 .pos-progress button.is-active::after{animation:pos-progress-fill 5s linear forwards}
 @keyframes pos-progress-fill{to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.pos-progress button.is-active::after{animation:none;transform:scaleX(1)}}
+
+/* About Buka Nota section */
+.about-section{position:relative;overflow:hidden;padding:104px 0;background:radial-gradient(ellipse at 85% 50%,rgba(76,146,208,.12),transparent 38%),linear-gradient(180deg,#f4f8fc 0%,#fff 100%)}
+.about-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(48px,8vw,112px)}
+.about-layout>div:first-child{max-width:470px}
+.about-layout .section-index{margin-bottom:20px;color:#2876b6}
+.about-layout h2{max-width:10ch;margin:0 0 20px;color:#102c47;font-size:clamp(38px,4.4vw,58px);line-height:1.02;letter-spacing:-.055em}
+.about-layout>div:first-child>p{max-width:48ch;color:#5a6f83;font-size:15px;line-height:1.8}
+.steps{display:grid;gap:12px;border:0}
+.steps>div{grid-template-columns:52px minmax(0,1fr);gap:5px 16px;align-items:start;padding:20px 22px;border:1px solid #e0eaf4;border-radius:16px;background:rgba(255,255,255,.9);box-shadow:0 10px 28px rgba(19,57,91,.055);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.steps>div:hover{transform:translateY(-2px);border-color:#bdd5eb;box-shadow:0 16px 34px rgba(19,57,91,.09)}
+.steps strong{grid-row:span 2;display:grid;place-items:center;width:42px;height:42px;border:1px solid #d7e8f7;border-radius:13px;background:#edf6fe;color:#216da9;font-size:12px;font-weight:700}
+.steps h3{margin:2px 0 0;color:#173550;font-size:17px;letter-spacing:-.02em}
+.steps p{grid-column:2;margin:0;color:#65798d;font-size:12px;line-height:1.65}
+@media(max-width:900px){.about-section{padding:76px 0}.about-layout{grid-template-columns:1fr;gap:32px}.about-layout>div:first-child{max-width:680px}.about-layout h2{max-width:14ch}}
+@media(max-width:600px){.about-section{padding:60px 0}.about-layout{gap:24px}.about-layout .section-index{margin-bottom:14px}.about-layout h2{font-size:38px;margin-bottom:14px}.about-layout>div:first-child>p{font-size:14px}.steps{gap:9px}.steps>div{grid-template-columns:42px minmax(0,1fr);gap:5px 12px;padding:16px 14px;border-radius:14px}.steps strong{width:36px;height:36px;border-radius:11px;font-size:11px}.steps h3{font-size:15px}.steps p{font-size:11px}}
+
 
